@@ -1,46 +1,52 @@
 # 💸 UdharBook - Smart Udhar Management App
 
-Ek modern full-stack web application jo aapke udhar (loans) track karne, reminders set karne, aur repayments manage karne mein help karta hai.
+A modern full-stack web application designed to help you track your loans (udhar), set reminders, and seamlessly manage repayments.
 
 ---
 
 ## 🚀 QUICK SETUP GUIDE (Step by Step)
 
-### Step 1 — Prerequisites Install Karein
-Ye cheezein pehle aapke computer mein honi chahiye:
-- **Node.js** (v18 ya usse zyada) → https://nodejs.org download karein
+### Step 1 — Install Prerequisites
+
+Make sure these are installed on your computer:
+
+- **Node.js** (v18 or above) → Download from https://nodejs.org
 - **MongoDB** (Community Edition) → https://www.mongodb.com/try/download/community
 - **VS Code** → https://code.visualstudio.com
 
-Install hone ke baad check karein:
+After installation, verify them in your terminal:
+
 ```bash
-node --version   # v18.0.0+ dikhna chahiye
-npm --version    # 8.0.0+ dikhna chahiye
-mongod --version # 6.0+ dikhna chahiye
+node --version
+npm --version
+mongod --version
 ```
 
 ---
 
-### Step 2 — Project VS Code Mein Kholein
+### Step 2 — Open Project in VS Code
+
 ```bash
-# 1. ZIP extract karein
-# 2. Terminal/CMD mein jayen
+# 1. Extract the ZIP file
+# 2. Open terminal/CMD and navigate to project
 
 cd udharbook
-code .   # VS Code mein kholega
+code .   # Opens in VS Code
 ```
 
 ---
 
 ### Step 3 — Backend Setup
 
-**Terminal 1 mein:**
+**In Terminal 1:**
+
 ```bash
 cd backend
 npm install
 ```
 
-`.env` file mein apni MongoDB URI check karein:
+Check your `.env` file and make sure it has the following:
+
 ```
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/udharbook
@@ -49,7 +55,8 @@ JWT_EXPIRE=7d
 NODE_ENV=development
 ```
 
-MongoDB start karein (alag terminal mein):
+Start MongoDB (in a separate terminal):
+
 ```bash
 # Windows:
 mongod
@@ -61,34 +68,36 @@ brew services start mongodb-community
 sudo systemctl start mongod
 ```
 
-Backend run karein:
+Run the backend server:
+
 ```bash
 npm run dev
-# ✅ Server: http://localhost:5000
-# ✅ MongoDB Connected dikhega
+# ✅ Server running at: http://localhost:5000
+# ✅ MongoDB Connected message will appear
 ```
 
 ---
 
 ### Step 4 — Frontend Setup
 
-**Terminal 2 mein (naya terminal):**
+**In Terminal 2 (new terminal):**
+
 ```bash
 cd frontend
 npm install
 npm run dev
-# ✅ App: http://localhost:5173
+# ✅ App running at: http://localhost:5173
 ```
 
 ---
 
-### Step 5 — App Use Karein
+### Step 5 — Start Using the App
 
-1. Browser mein kholein: **http://localhost:5173**
-2. **Signup** karein → naya account banayein
-3. **Dashboard** pe aayein
-4. **"Naya Udhar"** pe click karein → entry add karein
-5. Reminders automatically set ho jayenge!
+1. Open in browser: **http://localhost:5173**
+2. Click **Signup** → Create a new account
+3. Go to your **Dashboard**
+4. Click **"New Udhar"** → Add an entry
+5. Reminders will be set automatically!
 
 ---
 
@@ -161,71 +170,77 @@ udharbook/
 
 ## 🌟 Features
 
-| Feature | Details |
-|---------|---------|
-| 🔐 Authentication | JWT-based secure login/signup |
-| 📊 Dashboard | Total udhar, pending, paid, overdue stats |
-| ➕ Add Entry | Person name, amount, interest, due date |
-| 💰 Interest Calc | Flat amount ya percentage dono |
-| 🔔 Reminders | Browser notifications + custom time |
-| 💬 WhatsApp | Direct WhatsApp reminder button |
-| 📱 Mobile | Fully responsive mobile UI |
-| 🌙 Dark Mode | Premium dark glassmorphism design |
-| 📥 Export | CSV export feature |
-| ✅ Payments | Partial payment tracking |
-| 📋 History | Complete payment history |
-| 👥 Contacts | Save frequent contacts |
-| 🔊 Sound | Reminder sound alert |
-| 📲 PWA | Installable app (mobile/desktop) |
-| 🔄 Offline | Offline support via Service Worker |
+| Feature           | Details                                       |
+| ----------------- | --------------------------------------------- |
+| 🔐 Authentication | JWT-based secure login/signup                 |
+| 📊 Dashboard      | Total udhar, pending, paid, and overdue stats |
+| ➕ Add Entry      | Person name, amount, interest, due date       |
+| 💰 Interest Calc  | Supports flat amount or percentage            |
+| 🔔 Reminders      | Browser notifications + custom time           |
+| 💬 WhatsApp       | Direct WhatsApp reminder button               |
+| 📱 Mobile         | Fully responsive mobile UI                    |
+| 🌙 Dark Mode      | Premium dark glassmorphism design             |
+| 📥 Export         | CSV export feature                            |
+| ✅ Payments       | Partial payment tracking                      |
+| 📋 History        | Complete payment history                      |
+| 👥 Contacts       | Save frequent contacts                        |
+| 🔊 Sound          | Reminder sound alert                          |
+| 📲 PWA            | Installable app (mobile/desktop)              |
+| 🔄 Offline        | Offline support via Service Worker            |
 
 ---
 
 ## 🔗 API Endpoints
 
 ### Auth
-| Method | URL | Description |
-|--------|-----|-------------|
-| POST | /api/auth/signup | Naya account |
-| POST | /api/auth/login | Login |
-| GET | /api/auth/me | Current user |
-| PUT | /api/auth/settings | Settings update |
+
+| Method | URL                | Description        |
+| ------ | ------------------ | ------------------ |
+| POST   | /api/auth/signup   | Create new account |
+| POST   | /api/auth/login    | Login              |
+| GET    | /api/auth/me       | Get current user   |
+| PUT    | /api/auth/settings | Update settings    |
 
 ### Entries
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET | /api/entries | Saari entries (filters) |
-| POST | /api/entries | Naya entry |
-| GET | /api/entries/:id | Single entry |
-| PUT | /api/entries/:id | Update entry |
-| DELETE | /api/entries/:id | Delete entry |
-| POST | /api/entries/:id/payment | Payment add |
-| PUT | /api/entries/:id/markpaid | Paid mark |
+
+| Method | URL                       | Description                    |
+| ------ | ------------------------- | ------------------------------ |
+| GET    | /api/entries              | Get all entries (with filters) |
+| POST   | /api/entries              | Create new entry               |
+| GET    | /api/entries/:id          | Get single entry               |
+| PUT    | /api/entries/:id          | Update entry                   |
+| DELETE | /api/entries/:id          | Delete entry                   |
+| POST   | /api/entries/:id/payment  | Add payment                    |
+| PUT    | /api/entries/:id/markpaid | Mark as paid                   |
 
 ### Stats & Reminders
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET | /api/stats/dashboard | Dashboard stats |
-| GET | /api/reminders/today | Aaj ke reminders |
-| GET | /api/reminders/overdue | Overdue entries |
+
+| Method | URL                    | Description         |
+| ------ | ---------------------- | ------------------- |
+| GET    | /api/stats/dashboard   | Get dashboard stats |
+| GET    | /api/reminders/today   | Today's reminders   |
+| GET    | /api/reminders/overdue | Overdue entries     |
 
 ---
 
 ## 🚢 Production Deployment
 
 ### Frontend (Vercel):
+
 ```bash
 cd frontend
 npm run build
-# dist/ folder ko Vercel pe deploy karein
+# Deploy the dist/ folder to Vercel
 ```
 
 ### Backend (Railway / Render):
-1. MongoDB Atlas pe free cluster banayein
-2. `MONGO_URI` Atlas URI se update karein
-3. Railway.app ya Render.com pe deploy karein
+
+1. Create a free cluster on MongoDB Atlas
+2. Update `MONGO_URI` with your Atlas connection string
+3. Deploy on Railway.app or Render.com
 
 ### Environment Variables (Production):
+
 ```
 NODE_ENV=production
 MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/udharbook
@@ -236,27 +251,31 @@ JWT_SECRET=very_long_random_secret_key_here
 
 ## ⚠️ Common Problems & Solutions
 
-**MongoDB connect nahi ho raha:**
+**MongoDB not connecting:**
+
 ```bash
-# MongoDB service start karein
+# Start the MongoDB service manually
 mongod --dbpath /data/db
 ```
 
 **Port already in use:**
+
 ```bash
-# .env mein PORT=5001 kar dein
+# Change PORT=5001 in your .env file
 ```
 
-**CORS error aa raha hai:**
+**CORS error:**
+
 ```
-# backend/server.js mein frontend URL check karein
-# vite.config.js mein proxy check karein
+# Check the frontend URL in backend/server.js
+# Check the proxy settings in vite.config.js
 ```
 
-**Notifications nahi aa rahein:**
+**Notifications not working:**
+
 ```
-# Browser settings mein notification allow karein
-# Settings page pe "Enable" button click karein
+# Allow notifications in your browser settings
+# Click "Enable" button on the Settings page
 ```
 
 ---
@@ -273,4 +292,4 @@ mongod --dbpath /data/db
 
 ---
 
-*Made with ❤️ — UdharBook v1.0*
+_Made with ❤️ — UdharBook v1.0_
