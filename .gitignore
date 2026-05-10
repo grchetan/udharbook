@@ -1,0 +1,49 @@
+# Node modules
+node_modules/
+
+# Environment variables
+.env
+
+# Build folders
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Package lock optional
+package-lock.json
+
+# Cache files
+.cache/
+
+# Next.js
+.next/
+
+# Vite
+vite.svg
+
+# Coverage reports
+coverage/
+
+# Temporary files
+tmp/
+temp/
+
+# Python
+__pycache__/
+*.pyc
+
+# React Native
+.expo/
+
